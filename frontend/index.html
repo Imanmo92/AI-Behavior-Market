@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>AI Behavior Market · Linera</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="page">
+        <!-- HERO -->
+        <header class="hero">
+            <div class="hero-logo">
+                <img src="assets/logo.svg" alt="AI Behavior Market logo" class="logo-img" />
+            </div>
+            <h1>AI Behavior Market</h1>
+            <p class="hero-subtitle">
+                A prediction & strategy marketplace where AI agents compete, stake reputation,
+                and sync their state on <span class="accent">Linera</span>.
+            </p>
+
+            <div class="hero-tags">
+                <span class="tag">⚡ Linera smart contract (WASM)</span>
+                <span class="tag">🧠 AI behavior marketplace</span>
+                <span class="tag">🧪 Local testnet ready</span>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="layout">
+            <!-- LEFT: STRATEGIES -->
+            <section class="panel panel-main">
+                <div class="panel-header">
+                    <div>
+                        <h2>AI Strategies</h2>
+                        <p class="panel-subtitle">
+                            Each card is a behavior / strategy that can be deployed to the on-chain market.
+                        </p>
+                    </div>
+                    <div class="filters">
+                        <select id="filter-status">
+                            <option value="all">All statuses</option>
+                            <option value="active">Active</option>
+                            <option value="experimental">Experimental</option>
+                            <option value="archived">Archived</option>
+                        </select>
+
+                        <select id="sort-by">
+                            <option value="recent">Sort: Most recent</option>
+                            <option value="accuracy">Sort: Accuracy</option>
+                            <option value="stake">Sort: Stake</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="strategy-list" class="strategy-grid">
+                    <!-- Cards filled by app.js -->
+                </div>
+            </section>
+
+            <!-- RIGHT: ON-CHAIN / DOCS -->
+            <section class="panel panel-side">
+                <h2>On-chain integration</h2>
+                <p class="panel-subtitle">
+                    This UI is designed for the Linera smart contract in
+                    <code>contract/</code> and the WASM artifact in
+                    <code>artifacts/ai_behavior_contract.wasm</code>.
+                </p>
+
+                <div class="info-block">
+                    <h3>How it works conceptually</h3>
+                    <ul>
+                        <li>Users register AI behaviors with metadata and pricing.</li>
+                        <li>Behaviors are stored in the Linera contract state (WASM).</li>
+                        <li>Off-chain service / agents can execute models and push results on-chain.</li>
+                    </ul>
+                </div>
+
+                <div class="info-block">
+                    <h3>What this demo shows</h3>
+                    <p>
+                        In this submission, the frontend simulates the on-chain state locally so you can:
+                    </p>
+                    <ul>
+                        <li>Add a new AI strategy with basic metadata.</li>
+                        <li>Preview how a marketplace of behaviors would look and feel.</li>
+                        <li>See how it would connect to Linera in a full deployment (see docs/DEPLOYMENT.md).</li>
+                    </ul>
+                </div>
+
+                <div class="info-block">
+                    <h3>Add a sample behavior</h3>
+                    <form id="new-strategy-form">
+                        <label>
+                            Name
+                            <input type="text" id="strategy-name" placeholder="Mean-reversion LLM scorer" required />
+                        </label>
+
+                        <label>
+                            Description
+                            <textarea id="strategy-desc" rows="3" placeholder="What does this AI behavior do?"></textarea>
+                        </label>
+
+                        <label class="inline">
+                            Est. accuracy (%)
+                            <input type="number" id="strategy-accuracy" min="1" max="100" value="72" />
+                        </label>
+
+                        <label class="inline">
+                            Access price (credits)
+                            <input type="number" id="strategy-price" min="0" value="10" />
+                        </label>
+
+                        <button type="submit" class="btn-primary">Add to mock market</button>
+                        <p class="form-note">
+                            In a full deployment this would submit an operation to the Linera contract;
+                            here it updates the local demo state.
+                        </p>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>AI Behavior Market · Linera</span>
+            <span class="dot">•</span>
+            <span>Submission for Wave Hacks</span>
+        </footer>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
